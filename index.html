@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>سينما 2027 | بطولة مارلي ⭐</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #060406;
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            height: 100dvh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* إضاءة جانبية خفيفة تحاكي قاعة السينما */
+        .cinema-ambience {
+            position: fixed;
+            inset: 55px 0;
+            z-index: 12;
+            pointer-events: none;
+            box-shadow: inset 0 0 110px rgba(0, 0, 0, 0.92);
+        }
+
+        .cinema-lamps {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 32;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            pointer-events: none;
+            opacity: 0.55;
+        }
+        .cinema-lamps.left { left: 10px; }
+        .cinema-lamps.right { right: 10px; }
+        .lamp-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #ffd166;
+            box-shadow: 0 0 12px #ffd166, 0 0 24px rgba(255, 209, 102, 0.5);
+            animation: lampPulse 3.2s ease-in-out infinite;
+        }
+        .lamp-dot:nth-child(2) { animation-delay: 1s; }
+        .lamp-dot:nth-child(3) { animation-delay: 2s; }
+
+        @keyframes lampPulse {
+            0%, 100% { opacity: 0.35; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* شرائط السينما */
+        .letterbox {
+            position: fixed;
+            left: 0;
+            right: 0;
+            height: 55px;
+            background: #000;
+            z-index: 50;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 0.78rem;
+            color: rgba(255, 215, 130, 0.75);
+            letter-spacing: 2px;
+        }
+        .letterbox.top { top: 0; border-bottom: 1px solid rgba(255, 215, 130, 0.18); }
+        .letterbox.bottom { bottom: 0; border-top: 1px solid rgba(255, 215, 130, 0.18); }
+
+        #fireworks {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* شاشة البداية والعداد */
+        #intro-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            background:
+                radial-gradient(circle at 50% 25%, rgba(255, 209, 102, 0.14), transparent 55%),
+                radial-gradient(circle at center, #1b100b 0%, #050405 78%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 70px 22px;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        #intro-screen.hidden {
+            opacity: 0;
+            transform: scale(1.08);
+            pointer-events: none;
+        }
+
+        .cinema-tag {
+            font-size: 0.82rem;
+            color: #ffd166;
+            border: 1px solid rgba(255, 209, 102, 0.4);
+            background: rgba(255, 209, 102, 0.07);
+            padding: 5px 18px;
+            border-radius: 30px;
+            margin-bottom: 14px;
+            letter-spacing: 1px;
+        }
+
+        .starring-line {
+            font-size: 1rem;
+            color: #f3e5ab;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .movie-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff7df, #ffd166, #ff8fa3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .movie-sub {
+            color: #dfd0d4;
+            font-size: 0.98rem;
+            max-width: 380px;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .countdown-box {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            width: 100%;
+            max-width: 390px;
+            margin-bottom: 28px;
+        }
+
+        .cd-item {
+            background: rgba(255, 209, 102, 0.08);
+            border: 1px solid rgba(255, 209, 102, 0.25);
+            border-radius: 16px;
+            padding: 13px 6px;
+            backdrop-filter: blur(8px);
+        }
+
+        .cd-num {
+            display: block;
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: #ffd166;
+            line-height: 1.2;
+        }
+
+        .cd-label {
+            font-size: 0.76rem;
+            color: #f3e5ab;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #ffd166, #ff6b8b);
+            color: #14080c;
+            border: none;
+            padding: 14px 38px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.08rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 32px rgba(255, 209, 102, 0.35);
+            transition: transform 0.25s ease;
+        }
+
+        .start-btn:active { transform: scale(0.95); }
+
+        /* مسرح عرض الفيلم */
+        #cinema-stage {
+            position: fixed;
+            inset: 55px 0;
+            z-index: 10;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .scene {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 1s ease;
+            pointer-events: none;
+        }
+
+        .scene.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .scene-media-wrap {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 1;
+            background: #000;
+        }
+
+        .scene-media-wrap img,
+        .scene-media-wrap iframe {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: 0;
+        }
+
+        .scene-media-wrap img {
+            filter: brightness(0.66) contrast(1.06);
+            transform: scale(1);
+        }
+
+        .scene.active .scene-media-wrap img {
+            animation: kenBurns 6.5s ease-out forwards;
+        }
+
+        @keyframes kenBurns {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.12); }
+        }
+
+        .scene::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0.48) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .credit-text {
+            position: relative;
+            z-index: 3;
+            max-width: 540px;
+        }
+
+        .credit-small {
+            font-size: 0.98rem;
+            color: #ffd166;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .credit-big {
+            font-size: 2.35rem;
+            font-weight: 900;
+            line-height: 1.4;
+            text-shadow: 0 4px 22px rgba(0,0,0,0.85);
+        }
+
+        .credit-sub {
+            margin-top: 14px;
+            color: #e4d4d8;
+            font-size: 1.02rem;
+            line-height: 1.6;
+        }
+
+        .subtitle {
+            position: absolute;
+            bottom: 66px;
+            left: 22px;
+            right: 22px;
+            z-index: 3;
+            font-size: 1.22rem;
+            font-weight: 700;
+            color: #fff6e0;
+            text-shadow: 0 2px 12px #000, 0 0 24px rgba(0,0,0,0.95);
+            line-height: 1.65;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 64px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 35;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            background: rgba(15, 10, 12, 0.78);
+            border: 1px solid rgba(255, 209, 102, 0.28);
+            padding: 8px 18px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .controls.show { display: flex; }
+
+        .ctrl-btn {
+            background: none;
+            border: none;
+            color: #ffd166;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 4px 10px;
+        }
+
+        .progress-track {
+            position: fixed;
+            top: 55px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(255,255,255,0.12);
+            z-index: 35;
+            display: none;
+        }
+        .progress-track.show { display: block; }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ffd166, #ff4d6d);
+            transition: width 0.3s linear;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="letterbox top">★ CINEMA 2027 • STARRING MARLY ★</div>
+    <div class="letterbox bottom" id="bottom-bar">NOW SHOWING • MARLY</div>
+    <div class="cinema-ambience"></div>
+    <div class="cinema-lamps left">
+        <span class="lamp-dot"></span>
+        <span class="lamp-dot"></span>
+        <span class="lamp-dot"></span>
+    </div>
+    <div class="cinema-lamps right">
+        <span class="lamp-dot"></span>
+        <span class="lamp-dot"></span>
+        <span class="lamp-dot"></span>
+    </div>
+    <canvas id="fireworks"></canvas>
+    <audio id="bg-music" src="song.mp3.MP4" loop preload="auto"></audio>
+
+    <div class="progress-track" id="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div id="intro-screen">
+        <div class="cinema-tag">عرض خاص في قاعتنا • 2027 ✨</div>
+        <div class="starring-line">بطلة الفيلم</div>
+        <h1 class="movie-title">مارلي ⭐</h1>
+        <p class="movie-sub" id="cd-status">طفي النور، خديلك نفس عميق، واستعدي لفيلم السنة اللي هنبدأ بيه 2027:</p>
+
+        <div class="countdown-box">
+            <div class="cd-item"><span class="cd-num" id="cd-days">00</span><span class="cd-label">يوم</span></div>
+            <div class="cd-item"><span class="cd-num" id="cd-hours">00</span><span class="cd-label">ساعة</span></div>
+            <div class="cd-item"><span class="cd-num" id="cd-mins">00</span><span class="cd-label">دقيقة</span></div>
+            <div class="cd-item"><span class="cd-num" id="cd-secs">00</span><span class="cd-label">ثانية</span></div>
+        </div>
+
+        <button class="start-btn" onclick="startMovie()">ادخلي الصالة وابدئي الفيلم 🎬</button>
+    </div>
+
+    <div id="cinema-stage"></div>
+
+    <div class="controls" id="controls">
+        <button class="ctrl-btn" onclick="prevScene()">⏮</button>
+        <button class="ctrl-btn" id="play-pause-btn" onclick="togglePlay()">⏸ إيقاف</button>
+        <button class="ctrl-btn" onclick="nextScene()">⏭</button>
+        <button class="ctrl-btn" id="mute-btn" onclick="toggleMute()">🔊</button>
+    </div>
+
+    <script>
+        const movieScenes = [
+            {
+                creditSmall: "قاعة الذكريات • 2026 — 2027",
+                creditBig: "مش أي فيلم.. ده حكايتي",
+                creditSub: "مكتوبة من أولها لآخرها على اسمك",
+                duration: 3600
+            },
+            {
+                creditSmall: "بطلة الفيلم بلا منازع",
+                creditBig: "مارلي ⭐❤️",
+                creditSub: "النور اللي بيخلي كل مشهد ليه معنى",
+                color: "#ffd166",
+                duration: 4000
+            },
+            { type: "image", src: "jpg.1.jpg", subtitle: "في أفلام بتعدي.. وفي لقطة واحدة بتفضل عايشة جواك طول العمر ✨", duration: 5000 },
+            { type: "image", src: "jpg.2.jpeg", subtitle: "من يوم ما جيتي، الدنيا خدت لون أهدى وأجمل بكتير ❤️", duration: 5000 },
+            { type: "image", src: "jpg.3.jpeg", subtitle: "لو في جائزة لأحلى تفصيل في 2026، فهتروح لضحكتك 🌸", duration: 5000 },
+            {
+                type: "youtube",
+                youtubeId: "B62BOR_ReUg",
+                subtitle: "المشهد ده بالذات.. لو أعيده ألف مرة مش هزهق منه 🎬",
+                duration: 15000
+            },
+            { type: "image", src: "jpg.4.jpeg", subtitle: "معاكي حتى السكوت ليه لغة، والوقت بيمشي على مزاجنا 💫", duration: 5000 },
+            { type: "image", src: "jpg.5.jpeg", subtitle: "بطلة الفيلم مش بس في الصورة.. دي في كل نفس باخده 🥰", duration: 5000 },
+            { type: "image", src: "jpg.6.jpeg", subtitle: "أكتر حاجة بتطمني إن مهما كترت الزحمة، في مكان لينا لوحدنا ❤️", duration: 5000 },
+            { type: "image", src: "jpg.9.jpeg", subtitle: "في لقطات بتتعمل عشان تتشاف، ولقطات بتتعمل عشان تتحس 🌙", duration: 5000 },
+            { type: "image", src: "IMG_1547.jpg", subtitle: "كبرنا شوية في الصور.. بس إحساسي بيكي لسه زي أول يوم 📸", duration: 5000 },
+            { type: "image", src: "IMG_1551.jpg", subtitle: "أحلى مونتاج في حياتي هو إنك دايماً في الكادر ❤️", duration: 5000 },
+            { type: "image", src: "IMG_1553.jpg", subtitle: "بنقفل 2026 وإحنا لسه ماسكين في بعض بنفس اللهفة ✨", duration: 5000 },
+            { type: "image", src: "IMG_1556.JPG", subtitle: "لو 2027 فيها نص اللي عشناه سوا، فهتبقى سنة للتاريخ 🥰", duration: 5200 },
+            { type: "image", src: "IMG_8796.jpg", subtitle: "كل سنة وإنتي بطلتي، وصحبتي، وأغلى بداية في كل سنة ❤️", duration: 5400 },
+            {
+                creditSmall: "END CREDITS • 2027 🎆",
+                creditBig: "شكراً إنك مارلي ❤️",
+                creditSub: "الفيلم خلص.. بس قصتنا لسه بتبدأ ✨",
+                color: "#ff758f",
+                fireworksOnEnd: true,
+                duration: 7800
+            }
+        ];
+
+        const stage = document.getElementById("cinema-stage");
+        const scenes = movieScenes.map((item, idx) => {
+            const el = document.createElement("div");
+            el.className = "scene";
+            el.dataset.duration = String(item.duration || 5000);
+            if (item.fireworksOnEnd) el.dataset.fireworks = "1";
+
+            if (item.type === "youtube") {
+                el.dataset.youtubeId = item.youtubeId || "";
+                el.innerHTML = `
+                    <div class="scene-media-wrap"></div>
+                    <div class="subtitle">${item.subtitle || ""}</div>
+                `;
+            } else if (item.type === "image" || item.src) {
+                el.innerHTML = `
+                    <div class="scene-media-wrap">
+                        <img src="${item.src}" alt="scene-${idx + 1}">
+                    </div>
+                    <div class="subtitle">${item.subtitle || ""}</div>
+                `;
+            } else {
+                const colorStyle = item.color ? ` style="color:${item.color};"` : "";
+                const subHtml = item.creditSub ? `<p class="credit-sub">${item.creditSub}</p>` : "";
+                el.innerHTML = `
+                    <div class="credit-text">
+                        <div class="credit-small">${item.creditSmall || ""}</div>
+                        <div class="credit-big"${colorStyle}>${item.creditBig || ""}</div>
+                        ${subHtml}
+                    </div>
+                `;
+            }
+            stage.appendChild(el);
+            return el;
+        });
+
+        const target2027 = new Date(2027, 0, 1, 0, 0, 0).getTime();
+        let fireworksStarted = false;
+
+        function updateCountdown() {
+            const diff = target2027 - Date.now();
+            if (diff <= 0) {
+                document.getElementById("cd-days").textContent = "00";
+                document.getElementById("cd-hours").textContent = "00";
+                document.getElementById("cd-mins").textContent = "00";
+                document.getElementById("cd-secs").textContent = "00";
+                document.getElementById("cd-status").textContent = "🎆 دخلنا 2027 سوا! وكل سنة وبطلة الفيلم بخير 🎆";
+                if (!fireworksStarted) {
+                    fireworksStarted = true;
+                    startFireworks();
+                }
+                return;
+            }
+
+            document.getElementById("cd-days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+            document.getElementById("cd-hours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+            document.getElementById("cd-mins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+            document.getElementById("cd-secs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        const progressFill = document.getElementById("progress-fill");
+        const bottomBar = document.getElementById("bottom-bar");
+        const audio = document.getElementById("bg-music");
+
+        let current = 0;
+        let isPlaying = false;
+        let userMutedAudio = false;
+        let timer = null;
+
+        function clearAllYoutubeIframes() {
+            scenes.forEach(sc => {
+                const wrap = sc.querySelector(".scene-media-wrap");
+                if (sc.dataset.youtubeId && wrap) wrap.innerHTML = "";
+            });
+        }
+
+        function showScene(index) {
+            clearTimeout(timer);
+            clearAllYoutubeIframes();
+
+            scenes.forEach((sc, i) => sc.classList.toggle("active", i === index));
+            progressFill.style.width = (((index + 1) / scenes.length) * 100) + "%";
+            bottomBar.textContent = `SCENE ${index + 1} / ${scenes.length} • MARLY`;
+
+            const activeScene = scenes[index];
+
+            if (activeScene.dataset.fireworks === "1" && !fireworksStarted) {
+                fireworksStarted = true;
+                startFireworks();
+            }
+
+            if (activeScene.dataset.youtubeId) {
+                audio.pause();
+                const wrap = activeScene.querySelector(".scene-media-wrap");
+                const vid = activeScene.dataset.youtubeId;
+                wrap.innerHTML = `
+                    <iframe
+                        src="https://www.youtube.com/embed/${vid}?autoplay=1&mute=0&playsinline=1&controls=0&rel=0"
+                        allow="autoplay; encrypted-media"
+                        allowfullscreen>
+                    </iframe>
+                `;
+            } else if (isPlaying && !userMutedAudio && audio.paused) {
+                audio.play().catch(() => {});
+            }
+
+            if (isPlaying) {
+                const dur = parseInt(activeScene.dataset.duration || "5000", 10);
+                timer = setTimeout(() => {
+                    current = (current + 1) % scenes.length;
+                    showScene(current);
+                }, dur);
+            }
+        }
+
+        function startMovie() {
+            document.getElementById("intro-screen").classList.add("hidden");
+            document.getElementById("controls").classList.add("show");
+            document.getElementById("progress-track").classList.add("show");
+            isPlaying = true;
+            userMutedAudio = false;
+            current = 0;
+            audio.play().catch(() => {});
+            showScene(current);
+        }
+
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            document.getElementById("play-pause-btn").textContent = isPlaying ? "⏸ إيقاف" : "▶ تشغيل";
+            if (isPlaying) {
+                showScene(current);
+            } else {
+                clearTimeout(timer);
+                audio.pause();
+            }
+        }
+
+        function nextScene() {
+            current = (current + 1) % scenes.length;
+            showScene(current);
+        }
+
+        function prevScene() {
+            current = (current - 1 + scenes.length) % scenes.length;
+            showScene(current);
+        }
+
+        function toggleMute() {
+            const activeIsYt = Boolean(scenes[current]?.dataset.youtubeId);
+            if (activeIsYt) return;
+
+            if (audio.paused) {
+                userMutedAudio = false;
+                audio.play().catch(() => {});
+                document.getElementById("mute-btn").textContent = "🔊";
+            } else {
+                userMutedAudio = true;
+                audio.pause();
+                document.getElementById("mute-btn").textContent = "🔇";
+            }
+        }
+
+        const canvas = document.getElementById("fireworks");
+        const ctx = canvas.getContext("2d");
+        let particles = [];
+        let fwInterval = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeCanvas);
+        resizeCanvas();
+
+        function launchFirework() {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * (canvas.height * 0.5);
+            const colors = ["#ffd166", "#ff4d6d", "#fff5d6", "#ff8fa3"];
+            for (let i = 0; i < 32; i++) {
+                const angle = (Math.PI * 2 * i) / 32;
+                const speed = Math.random() * 3.5 + 1.5;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+        }
+
+        function animateFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles = particles.filter(p => p.alpha > 0.02);
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.04;
+                p.alpha -= 0.018;
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(animateFireworks);
+        }
+
+        function startFireworks() {
+            if (fwInterval) return;
+            launchFirework();
+            fwInterval = setInterval(launchFirework, 1200);
+            animateFireworks();
+        }
+    </script>
+</body>
+</html>
